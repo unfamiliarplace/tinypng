@@ -38,6 +38,9 @@ n_failure = 0
 
 for path in pb()(paths):
 
+    if 'ds_store' in path.stem.lower():
+        continue
+
     try:
         source = tinify.from_file(PATH_INPUT / path.name)
 
