@@ -49,8 +49,12 @@ else:
     print('No files found in input folder. Exiting')
     exit()
 
+# Options
+
 convert = input('Convert to webp? [Y/N; default N]: ').upper().strip()
 convert = convert.startswith('Y')
+
+# Convert
 
 n_success = 0
 n_failure = 0
@@ -80,6 +84,8 @@ for path in pb()(paths):
 
         with open(PATH_DEBUG, 'a') as f:
             f.write(f'{path}\n{e}\n\n')
+
+# Report
 
 word = 'Converted' if convert else 'Tinified'
 print(f'{word} {n_success} / {len(paths)} ({n_success / len(paths) * 100:.2f})%')
