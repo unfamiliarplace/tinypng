@@ -38,8 +38,10 @@ def path_is_usable(path: Path) -> bool:
         'ds_store' in path.stem.lower()
     ,))
 
-paths = list(path for path in Path('src/input').glob('*.*'))
-paths = list(filter(path_is_usable, paths))
+paths = list(filter(
+    path_is_usable,
+    Path('src/input').glob('*.*')
+))
 
 if paths:
     print(f'Found {len(paths)} images to convert')
